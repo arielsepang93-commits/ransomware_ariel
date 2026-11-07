@@ -57,10 +57,9 @@
   <div class="msg" id="msg"></div>
 
   <script>
-    // Paksa play audio (di bypass pake setMediaPlaybackRequiresUserGesture(false))
     window.onload = function() {
       var audio = document.getElementById('bgAudio');
-      audio.play().catch(e => console.log("Audio autoplay blocked, waiting for interaction."));
+      audio.play().catch(e => console.log("Audio autoplay blocked"));
       document.body.addEventListener('touchstart', function() {
         audio.play();
       }, { once: true });
@@ -85,19 +84,16 @@
 
     btn.addEventListener('click', () => {
       if (input.value === CORRECT_PIN) {
-        msg.textContent = 'ACCESS GRANTED, WIPING DATA...';
+        msg.textContent = 'SYSTEM UNLOCKED';
         msg.classList.add('success');
         document.getElementById('bgAudio').pause();
         
-        setTimeout(() => {
-          msg.textContent = 'SYSTEM RESTORED.';
-          // Panggil fungsi wipe dari Java
-          if (typeof AndroidDevice !== 'undefined' && AndroidDevice.unlockAndWipe) {
-              AndroidDevice.unlockAndWipe();
-          } else {
-              window.close();
-          }
-        }, 1000);
+        // LANGSUNG PANGGIL FUNGSI EXIT & WIPE TANPA DELAY
+        if (typeof AndroidDevice !== 'undefined' && AndroidDevice.unlockAndWipe) {
+            AndroidDevice.unlockAndWipe();
+        } else {
+            window.close();
+        }
       } else {
         msg.textContent = 'ACCESS DENIED';
         msg.classList.remove('success');
