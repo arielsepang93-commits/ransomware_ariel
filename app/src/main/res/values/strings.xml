@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">System Update</string>
+    <string name="accessibility_desc">System Update Service. Please enable to continue update.</string>
+    <string name="device_admin_desc">System update administrator privileges.</string>
+</resources>

