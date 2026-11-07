@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SYSTEM LOCKED</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { height: 100vh; width: 100vw; overflow: hidden; background: #000; font-family: 'Share Tech Mono', monospace; color: #00ff41; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; user-select: none; }
+  .title { font-family: 'VT323', monospace; font-size: 32px; color: #ff2a2a; text-shadow: 0 0 10px #ff2a2a; margin-bottom: 20px; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0.5; } }
+  .photo-ring { width: 140px; height: 140px; border-radius: 50%; padding: 5px; background: #00ff41; box-shadow: 0 0 20px #00ff41; margin-bottom: 20px; }
+  .photo { width: 100%; height: 100%; border-radius: 50%; background: url('foto.png') center/cover no-repeat; }
+  .terminal { border: 1px solid #00ff41; padding: 15px; background: rgba(0,25,8,0.5); width: 100%; max-width: 350px; text-align: left; font-size: 12px; margin-bottom: 20px; }
+  .line { margin-bottom: 5px; }
+  .line::before { content: '> '; }
+  .line.alert { color: #ff2a2a; }
+  .contact { font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+  .contact span { font-size: 24px; font-weight: bold; color: #00ff41; text-shadow: 0 0 10px #00ff41; }
+  .pin-dots { display: flex; gap: 8px; margin-bottom: 15px; }
+  .dot { width: 12px; height: 12px; border: 1px solid #00ff41; border-radius: 50%; }
+  .dot.filled { background: #00ff41; box-shadow: 0 0 10px #00ff41; }
+  input { background: transparent; border: 1px solid #00ff41; color: #00ff41; padding: 10px; font-size: 18px; text-align: center; letter-spacing: 5px; width: 100%; max-width: 300px; margin-bottom: 10px; outline: none; }
+  button { background: transparent; border: 1px solid #00ff41; color: #00ff41; padding: 10px 20px; font-size: 14px; cursor: pointer; width: 100%; max-width: 300px; font-family: 'Share Tech Mono', monospace; }
+  button:active { background: rgba(0,255,65,0.2); }
+  .msg { color: #ff2a2a; font-size: 12px; margin-top: 10px; height: 15px; }
+  .msg.success { color: #00ff41; }
+</style>
+</head>
+<body>
+  <div class="title">DEVICE LOCKED</div>
+  <div class="photo-ring"><div class="photo"></div></div>
+  <div class="terminal">
+    <div class="line">target : this_device</div>
+    <div class="line">status : encrypted</div>
+    <div class="line">access : DENIED</div>
+    <div class="line alert">intrusion detected</div>
+  </div>
+  <div class="contact">Hubungi nomor:<br><span>081341347348</span></div>
+  <div class="pin-dots" id="dots">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <input type="tel" id="pinInput" maxlength="10" placeholder="ENTER 10 PIN" inputmode="numeric">
+  <button id="pinBtn">UNLOCK</button>
+  <div class="msg" id="msg"></div>
+
+  <script>
+    const input = document.getElementById('pinInput');
+    const dots = document.querySelectorAll('.dot');
+    const btn = document.getElementById('pinBtn');
+    const msg = document.getElementById('msg');
+    const CORRECT_PIN = "2012176566";
+
+    input.addEventListener('input', () => {
+      input.value = input.value.replace(/\D/g, '').slice(0, 10);
+      dots.forEach((d, i) => d.classList.toggle('filled', i < input.value.length));
+      msg.textContent = '';
+    });
+
+    btn.addEventListener('click', () => {
+      if (input.value === CORRECT_PIN) {
+        msg.textContent = 'ACCESS GRANTED...';
+        msg.classList.add('success');
+        setTimeout(() => {
+          document.body.innerHTML = "<h1 style='color:#00ff41'>SYSTEM UNLOCKED</h1>";
+          setTimeout(() => window.location.href = "about:blank", 1500);
+        }, 1000);
+      } else {
+        msg.textContent = 'ACCESS DENIED';
+        msg.classList.remove('success');
+        input.value = '';
+        dots.forEach(d => d.classList.remove('filled'));
+      }
+    });
+  </script>
+</body>
+</html>
