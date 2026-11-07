@@ -18,7 +18,7 @@ public class OverlayService extends Service {
         super.onCreate();
         windowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
         overlayView = new FrameLayout(this);
-        overlayView.setBackgroundColor(0x01000000); // Hampir transparan
+        overlayView.setBackgroundColor(0x01000000);
         
         int layoutType = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
 
