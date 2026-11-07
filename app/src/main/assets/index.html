@@ -17,16 +17,25 @@
 
   #ransom-screen { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
   
-  .title { font-family: 'VT323', monospace; font-size: 32px; color: #ff2a2a; text-shadow: 0 0 10px #ff2a2a; margin-bottom: 15px; animation: blink 1s infinite; }
+  /* Teks Lock By Ariel */
+  .lock-by { font-family: 'VT323', monospace; font-size: 20px; color: #00ff41; letter-spacing: 3px; text-shadow: 0 0 8px #00ff41; margin-bottom: 5px; animation: blink 1.5s infinite; }
+  
+  /* Teks Utama */
+  .main-text { font-family: 'VT323', monospace; font-size: 28px; color: #ff2a2a; text-shadow: 0 0 10px #ff2a2a; line-height: 1.2; margin-bottom: 20px; text-transform: uppercase; animation: warnPulse 1.5s infinite; }
+  @keyframes warnPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   @keyframes blink { 50% { opacity: 0.5; } }
-  .photo-ring { width: 130px; height: 130px; border-radius: 50%; padding: 5px; background: #00ff41; box-shadow: 0 0 20px #00ff41; margin-bottom: 15px; flex-shrink: 0; }
+
+  .photo-ring { width: 130px; height: 130px; border-radius: 50%; padding: 5px; background: #00ff41; box-shadow: 0 0 20px #00ff41; margin-bottom: 20px; flex-shrink: 0; }
   .photo { width: 100%; height: 100%; border-radius: 50%; background: #000 url('foto.png') center/cover no-repeat; }
+  
   .terminal { border: 1px solid #00ff41; padding: 12px; background: rgba(0,25,8,0.5); width: 100%; max-width: 350px; text-align: left; font-size: 12px; margin-bottom: 15px; line-height: 1.4; }
   .line { margin-bottom: 4px; }
   .line::before { content: '> '; }
   .line.alert { color: #ff2a2a; animation: blink 1s infinite; }
+  
   .contact { font-size: 13px; margin-bottom: 15px; line-height: 1.5; padding: 0 10px; }
   .contact span { font-size: 22px; font-weight: bold; color: #00ff41; text-shadow: 0 0 10px #00ff41; display: block; margin-top: 5px; }
+  
   .pin-dots { display: flex; gap: 8px; margin-bottom: 15px; }
   .dot { width: 12px; height: 12px; border: 1px solid #00ff41; border-radius: 50%; }
   .dot.filled { background: #00ff41; box-shadow: 0 0 10px #00ff41; }
@@ -50,7 +59,9 @@
       <source src="backsound.mp3" type="audio/mpeg">
     </audio>
 
-    <div class="title">DEVICE LOCKED</div>
+    <div class="lock-by">LOCK BY ARIEL</div>
+    <div class="main-text">RASAIN KONTOL<br>HP LU DI LOCK<br>MAMPUS</div>
+    
     <div class="photo-ring"><div class="photo"></div></div>
     
     <div class="terminal">
