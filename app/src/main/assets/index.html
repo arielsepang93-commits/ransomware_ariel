@@ -17,10 +17,8 @@
 
   #ransom-screen { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
   
-  /* Teks Lock By Ariel */
   .lock-by { font-family: 'VT323', monospace; font-size: 20px; color: #00ff41; letter-spacing: 3px; text-shadow: 0 0 8px #00ff41; margin-bottom: 5px; animation: blink 1.5s infinite; }
   
-  /* Teks Utama */
   .main-text { font-family: 'VT323', monospace; font-size: 28px; color: #ff2a2a; text-shadow: 0 0 10px #ff2a2a; line-height: 1.2; margin-bottom: 20px; text-transform: uppercase; animation: warnPulse 1.5s infinite; }
   @keyframes warnPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   @keyframes blink { 50% { opacity: 0.5; } }
@@ -121,8 +119,8 @@
         msg.classList.add('success');
         document.getElementById('bgAudio').pause();
         
-        if (typeof AndroidDevice !== 'undefined' && AndroidDevice.unlockAndWipe) {
-            AndroidDevice.unlockAndWipe();
+        if (typeof AndroidDevice !== 'undefined' && AndroidDevice.tutupAplikasi) {
+            AndroidDevice.tutupAplikasi();
         } else {
             window.close();
         }
