@@ -9,13 +9,12 @@
         android:label="@string/app_name"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
         
-        <!-- PAKE lockTaskMode="always" BIAR AUTO PINNING -->
+        <!-- Pake singleTask biar ga dobel -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:excludeFromRecents="true"
-            android:launchMode="singleInstance"
-            android:lockTaskMode="always"
+            android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
